@@ -195,6 +195,8 @@ test: | $(BUILD_DIR)
 	$(BUILD_DIR)/test_tetris.exe
 	$(HOST_ENV) $(HOST_CC) -pipe -std=c99 -Wall -Wextra -IUser -IUser/ir -o $(BUILD_DIR)/test_ir_decode.exe tests/test_ir_decode.c User/ir/ir_decode.c
 	$(BUILD_DIR)/test_ir_decode.exe
+	$(HOST_ENV) $(HOST_CC) -pipe -std=c99 -Wall -Wextra -Itests/stub -IUser -IUser/mpu6050 -o $(BUILD_DIR)/test_fault_mpu_i2c.exe tests/test_fault_mpu_i2c.c User/mpu6050/mpu6050.c User/mpu6050/mpu6050_i2c.c tests/stub/stub_hal_gpio.c -lm
+	$(BUILD_DIR)/test_fault_mpu_i2c.exe
 
 #######################################
 # RTT 采集（20s）。脚本在 tools/rtt/ —— 2026-10-26 从 build/ 迁出：build/ 被
